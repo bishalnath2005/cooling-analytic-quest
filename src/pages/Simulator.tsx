@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { LogOut } from 'lucide-react';
 import ExperimentSimulator from '@/components/ExperimentSimulator';
 import TemperatureGraph from '@/components/TemperatureGraph';
 import ExplanationSection from '@/components/ExplanationSection';
@@ -38,6 +39,7 @@ const Simulator = () => {
           onClick={handleLogout}
           className="text-lg px-8"
         >
+          <LogOut className="mr-2" />
           Logout
         </Button>
       </div>
