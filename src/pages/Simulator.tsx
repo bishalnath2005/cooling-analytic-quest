@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogOut } from 'lucide-react';
 import ExperimentSimulator from '@/components/ExperimentSimulator';
 import TemperatureGraph from '@/components/TemperatureGraph';
 import ExplanationSection from '@/components/ExplanationSection';
-import { Button } from '@/components/ui/button';
 import { toast } from '@/components/ui/use-toast';
 
 interface DataPoint {
@@ -34,14 +32,6 @@ const Simulator = () => {
         <h1 className="text-4xl font-bold">
           Newton's Law of Cooling Simulator
         </h1>
-        <Button 
-          variant="outline"
-          onClick={handleLogout}
-          className="text-lg px-8"
-        >
-          <LogOut className="mr-2" />
-          Logout
-        </Button>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
@@ -49,7 +39,7 @@ const Simulator = () => {
         <TemperatureGraph data={data} />
       </div>
       
-      <ExplanationSection />
+      <ExplanationSection onLogout={handleLogout} />
     </div>
   );
 };

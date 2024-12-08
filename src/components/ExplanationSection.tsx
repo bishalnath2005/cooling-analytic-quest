@@ -1,8 +1,13 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen } from 'lucide-react';
+import { BookOpen, LogOut } from 'lucide-react';
+import { Button } from "@/components/ui/button";
 
-const ExplanationSection = () => {
+interface ExplanationSectionProps {
+  onLogout: () => void;
+}
+
+const ExplanationSection = ({ onLogout }: ExplanationSectionProps) => {
   return (
     <Card className="w-full">
       <CardHeader>
@@ -38,6 +43,16 @@ const ExplanationSection = () => {
             <li>Food safety and storage</li>
             <li>HVAC systems</li>
           </ul>
+          <div className="mt-4 flex justify-end">
+            <Button 
+              variant="outline"
+              onClick={onLogout}
+              className="text-lg px-8"
+            >
+              <LogOut className="mr-2" />
+              Logout
+            </Button>
+          </div>
         </div>
       </CardContent>
     </Card>
