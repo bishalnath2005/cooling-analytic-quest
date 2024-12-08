@@ -14,14 +14,6 @@ const Welcome = () => {
     });
   };
 
-  const handleLogout = () => {
-    // In a real app, you would handle logout logic here
-    toast({
-      title: "Logged out successfully",
-      description: "Thank you for using our simulator!",
-    });
-  };
-
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-blue-50 to-white p-4">
       <div className="text-center space-y-8 max-w-2xl">
@@ -33,24 +25,13 @@ const Welcome = () => {
           Explore the fascinating world of thermal physics through interactive experiments and real-time data visualization.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button 
-            size="lg"
-            onClick={handleStart}
-            className="text-lg px-8"
-          >
-            Start Simulation
-          </Button>
-          
-          <Button 
-            variant="outline"
-            size="lg"
-            onClick={handleLogout}
-            className="text-lg px-8"
-          >
-            Logout
-          </Button>
-        </div>
+        <Button 
+          size="lg"
+          onClick={handleStart}
+          className="text-lg px-8"
+        >
+          Start Simulation
+        </Button>
       </div>
     </div>
   );
